@@ -7,7 +7,7 @@ export type SpinnerColor = 'default' | 'success' | 'warning' | 'error'
 interface SpinnerProps {
   size?: SpinnerSize
   color?: SpinnerColor
-  className?: string
+  className?: string | null | undefined
 }
 
 const sizeClasses: Record<SpinnerSize, string> = {
@@ -28,16 +28,16 @@ export const Spinner: React.FC<SpinnerProps> = ({
   color = 'default', 
   className 
 }) => {
+  const essentialClasses = ['animate-spin', sizeClasses[size], colorClasses[color]]
+  const finalClassName = cn(...essentialClasses, className)
+  
   return (
     <div 
-      className={cn(
-        'animate-spin',
-        sizeClasses[size],
-        colorClasses[color],
-        className
-      )}
+      className={finalClassName}
       role="status"
       aria-label="Loading"
+      aria-live="polite"
+      aria-busy="true"
     >
       <svg
         className="w-full h-full"
